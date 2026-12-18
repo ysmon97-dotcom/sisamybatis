@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC
+        "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.sisamybatis.mapper.MemberMapper">
+
+    <select id="selectAll"
+            resultType="com.example.sisamybatis.model.Member">
+        SELECT * FROM member
+    </select>
+
+    <select id="selectById">
+        SELECT * FROM member WHERE id=#{id}
+    </select>
+    <select id="selectByEmail">
+        SELECT *
+    </select>
+
+    <update id="update">
+        UPDATE member
+            SET name=#{member.name}, email=#{member.email}, age=#{member.age}
+        WHERE id=#{member.id}
+    </update>
+</mapper>
